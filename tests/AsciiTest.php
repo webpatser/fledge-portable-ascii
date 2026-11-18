@@ -215,3 +215,65 @@ test('tab to ascii', function () {
     expect(ASCII::to_ascii("a\tb\tc", 'en', false))->toBe("a\tb\tc");
     expect(ASCII::to_ascii("a\tb\tc", 'en', true))->toBe('a b c');
 });
+
+// Expected values taken from stock voku/portable-ascii 2.1.1 for the same input.
+test('to_ascii applies multi-char keys of the merged map like stock', function (string $input, string $expected) {
+    expect(ASCII::to_ascii($input))->toBe($expected);
+})->with([
+    'ΑΥ' => ['ΑΥ', 'AU'],
+    'xΑΥy' => ['xΑΥy', 'xAUy'],
+    'ΑΥΑΥ' => ['ΑΥΑΥ', 'AUAU'],
+    'ΑΎ ΑΎ' => ['ΑΎ ΑΎ', 'AU AU'],
+    'Αυ' => ['Αυ', 'Au'],
+    'xΑυy' => ['xΑυy', 'xAuy'],
+    'Αύ' => ['Αύ', 'Au'],
+    'ΑύΑύ' => ['ΑύΑύ', 'AuAu'],
+]);
+
+test('to_ascii sparse path hands strtr only the pairs the input can match', function () {
+    $sparseMapSize = \Closure::bind(static fn (): int => ASCII::$sparseMapSize, null, ASCII::class);
+
+    expect(ASCII::to_ascii('Düsseldorf'))->toBe('Dusseldorf');
+    expect($sparseMapSize())->toBeLessThanOrEqual(2);
+});
+
+test('to_ascii transliterates an ASCII letter plus combining mark the same in short and long input', function () {
+    $short = ASCII::to_ascii("xA\u{0327}y");
+    $long = ASCII::to_ascii("xA\u{0327}y " . 'äöüßéèêñçøå');
+
+    expect($short)->toBe(\explode(' ', $long)[0]);
+    expect(ASCII::is_ascii($short))->toBeTrue();
+});
+
+test('to_ascii with replace_single_chars_only', function () {
+    expect(ASCII::to_ascii('Düsseldorf', 'en', true, false, false, true))->toBe('Dusseldorf');
+    expect(ASCII::to_ascii('ä-ö-ü', 'de', true, false, false, true))->toBe('ae-oe-ue');
+});
+
+// Stock 2.1.1 has no Ukrainian зг digraph: en, ru and bg give zg. The fork keeps
+// zgh for uk only, where stock gives zh.
+test('to_ascii applies the Ukrainian зг digraph only for uk', function (string $language, string $input, string $expected) {
+    $pad = ' äöüßéèêñçøå ' . \str_repeat('lorem ipsum ', 6);
+
+    expect(ASCII::to_ascii($input, $language))->toBe($expected);
+    expect(ASCII::to_ascii($input . $pad, $language))->toBe($expected . ASCII::to_ascii($pad, $language));
+})->with([
+    ['en', 'Разговор', 'Razgovor'],
+    ['en', 'зг', 'zg'],
+    ['en', 'Згорани зг', 'Zgorani zg'],
+    ['ru', 'Разговор', 'Razgovor'],
+    ['ru', 'зг', 'zg'],
+    ['ru', 'Згорани зг', 'Zgorani zg'],
+    ['bg', 'Разговор', 'Razgovor'],
+    ['bg', 'зг', 'zg'],
+    ['bg', 'Згорани зг', 'Zgorani zg'],
+    ['uk', 'Разговор', 'Razghovor'],
+    ['uk', 'зг', 'zgh'],
+    ['uk', 'Згорани зг', 'Zghorany zgh'],
+]);
+
+test('to_ascii result for a digraph does not depend on how many distinct chars the input has', function () {
+    $dense = ASCII::to_ascii('Αυ ' . 'äöüßéèêñçøå');
+
+    expect(ASCII::to_ascii('Αυ'))->toBe(\explode(' ', $dense)[0]);
+});

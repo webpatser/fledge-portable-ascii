@@ -163,10 +163,23 @@ final class ASCII
     /** @var array<string, int>|null */
     private static ?array $ORD = null;
 
-    /** @var array<string, int>|null */
-    private static ?array $LANGUAGE_MAX_KEY = null;
+    /**
+     * Keys of a language map that are left out of the merged all-languages map,
+     * so they apply only when that language is requested.
+     *
+     * @var array<string, list<string>>
+     */
+    private const LANGUAGE_ONLY_KEYS = [
+        self::UKRAINIAN_LANGUAGE_CODE => ['ЗГ', 'Зг', 'зг'],
+    ];
 
-    private static string $REGEX_ASCII = "[^\x09\x10\x13\x0A\x0D\x20-\x7E]";
+    /**
+     * Number of replacement pairs the last sparse to_ascii() call handed to strtr().
+     * Internal, read by the tests only.
+     */
+    private static int $sparseMapSize = 0;
+
+    private static string $REGEX_ASCII ="[^\x09\x10\x13\x0A\x0D\x20-\x7E]";
 
     /** @var array<int, string> */
     private static array $BIDI_UNI_CODE_CONTROLS_TABLE = [
@@ -411,18 +424,19 @@ final class ASCII
 
         if ($replace_extra_symbols) {
             self::prepareAsciiAndExtrasMaps();
-
-            /* @noinspection AlterInForeachInspection | ok here */
-            foreach (self::$ASCII_MAPS_AND_EXTRAS ?? [] as &$map) {
-                $CHARS_ARRAY[$cacheKey][] = $map;
-            }
+            $maps = self::$ASCII_MAPS_AND_EXTRAS ?? [];
         } else {
             self::prepareAsciiMaps();
+            $maps = self::$ASCII_MAPS ?? [];
+        }
 
-            /* @noinspection AlterInForeachInspection | ok here */
-            foreach (self::$ASCII_MAPS ?? [] as &$map) {
-                $CHARS_ARRAY[$cacheKey][] = $map;
+        // Keys that only apply when that language is requested; they stay out of
+        // the merged map (stock 2.1.1 has no such keys, e.g. Ukrainian зг => zgh).
+        foreach ($maps as $mapLanguage => $map) {
+            if (isset(self::LANGUAGE_ONLY_KEYS[$mapLanguage])) {
+                $map = \array_diff_key($map, \array_flip(self::LANGUAGE_ONLY_KEYS[$mapLanguage]));
             }
+            $CHARS_ARRAY[$cacheKey][] = $map;
         }
 
         $CHARS_ARRAY[$cacheKey] = \array_merge([], ...$CHARS_ARRAY[$cacheKey]);
@@ -743,6 +757,7 @@ final class ASCII
         static $EXTRA_SYMBOLS_CACHE = null;
 
         static $REPLACE_HELPER_CACHE = [];
+        static $MULTI_CHAR_CACHE = [];
         $cacheKey = $language . '-' . $replace_extra_symbols;
 
         if (!isset($REPLACE_HELPER_CACHE[$cacheKey])) {
@@ -755,6 +770,21 @@ final class ASCII
             } else {
                 $REPLACE_HELPER_CACHE[$cacheKey] = \array_merge([], $langAll, $langSpecific);
             }
+
+            // Index every multi-char key of the merged map by its first non-ASCII
+            // char (for "A" plus a combining mark that is the mark), so the sparse
+            // path below can pick exactly the keys that may match. Keys made of
+            // ASCII chars only are kept under '' and always included.
+            $multiChar = [];
+            foreach ($REPLACE_HELPER_CACHE[$cacheKey] as $key => $value) {
+                $key = (string) $key;
+                if (\mb_strlen($key) < 2) {
+                    continue;
+                }
+                $first = \preg_match('/' . self::$REGEX_ASCII . '/u', $key, $firstMatch) === 1 ? $firstMatch[0] : '';
+                $multiChar[$first][$key] = $value;
+            }
+            $MULTI_CHAR_CACHE[$cacheKey] = $multiChar;
         }
 
         if (
@@ -773,12 +803,13 @@ final class ASCII
 
         if (\preg_match_all('/' . self::$REGEX_ASCII . ($replace_extra_symbols ? '|[' . $EXTRA_SYMBOLS_CACHE . ']' : '') . '/u', $str, $matches)) {
             if ($replace_single_chars_only) {
-                $map = \array_filter(
+                static $SINGLE_CHAR_CACHE = [];
+                $SINGLE_CHAR_CACHE[$cacheKey] ??= \array_filter(
                     $REPLACE_HELPER_CACHE[$cacheKey],
                     static fn(string $key): bool => \mb_strlen($key) === 1,
                     \ARRAY_FILTER_USE_KEY
                 );
-                $str = \strtr($str, $map);
+                $str = \strtr($str, $SINGLE_CHAR_CACHE[$cacheKey]);
             } else {
                 $uniqueChars = \array_unique($matches[0]);
                 $matchCount = \count($uniqueChars);
@@ -787,42 +818,25 @@ final class ASCII
                     // Dense non-ASCII: strtr() on full map — C-level scan wins
                     $str = \strtr($str, $REPLACE_HELPER_CACHE[$cacheKey]);
                 } else {
-                    // Sparse non-ASCII: build minimal map from matched chars only
+                    // Sparse non-ASCII: build a minimal map from matched chars only.
+                    // A key can only match where its first char occurs, so the single-char
+                    // entries plus every multi-char key (digraphs like Greek αυ, extras like
+                    // °C) starting with a matched char give the same result as strtr() on
+                    // the full map.
                     $fullMap = $REPLACE_HELPER_CACHE[$cacheKey];
-                    $map = [];
+                    $multiChar = $MULTI_CHAR_CACHE[$cacheKey];
+                    $map = $multiChar[''] ?? [];
 
                     foreach ($uniqueChars as $char) {
                         if (isset($fullMap[$char])) {
                             $map[$char] = $fullMap[$char];
                         }
-                    }
-
-                    // Multi-char sequences (digraphs: Greek αυ→au, Ukrainian зг→zgh,
-                    // extras like °C→Celsius). Only build candidates when needed.
-                    if (self::$LANGUAGE_MAX_KEY === null) {
-                        self::$LANGUAGE_MAX_KEY = self::getData('ascii_language_max_key');
-                    }
-                    $maxKeyLength = self::$LANGUAGE_MAX_KEY[$language] ?? 0;
-
-                    // Extras (temperature, currency) have multi-char keys up to 3
-                    if ($replace_extra_symbols && $maxKeyLength < 3) {
-                        $maxKeyLength = 3;
-                    }
-
-                    if ($maxKeyLength >= 2 && $matchCount >= 2) {
-                        $matchedChars = $matches[0];
-                        $total = \count($matchedChars);
-
-                        for ($len = \min($maxKeyLength, $total); $len >= 2; $len--) {
-                            for ($i = 0, $end = $total - $len; $i <= $end; $i++) {
-                                $seq = \implode('', \array_slice($matchedChars, $i, $len));
-
-                                if (isset($fullMap[$seq]) && !isset($map[$seq])) {
-                                    $map[$seq] = $fullMap[$seq];
-                                }
-                            }
+                        if (isset($multiChar[$char])) {
+                            $map += $multiChar[$char];
                         }
                     }
+
+                    self::$sparseMapSize = \count($map);
 
                     if ($map !== []) {
                         $str = \strtr($str, $map);
