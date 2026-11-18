@@ -21,7 +21,7 @@
         "ext-intl": "For fastest transliteration via ICU (strict mode)"
     },
     "replace": {
-        "voku/portable-ascii": "2.0.99",
+        "voku/portable-ascii": "2.1.99",
         "webpatser/portable-ascii": "3.99.0"
     },
     "autoload": {

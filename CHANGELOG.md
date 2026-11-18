@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- The package now replaces `voku/portable-ascii` 2.1.99 (was 2.0.99), matching the stock version whose output it follows
+
 ### Fixed
 - `to_ascii()` output no longer depends on how many distinct non-ASCII characters the input has: short inputs now apply every multi-character key of the merged map, as long inputs already did
 - Greek digraphs (for example `Αυ` to `Au`, `ΑΥ` to `AU`) now apply in short inputs
