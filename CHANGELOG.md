@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- `to_ascii()` output no longer depends on how many distinct non-ASCII characters the input has: short inputs now apply every multi-character key of the merged map, as long inputs already did
+- Greek digraphs (for example `Αυ` to `Au`, `ΑΥ` to `AU`) now apply in short inputs
+- The Ukrainian `зг` to `zgh` digraph applies only for `uk`; other languages give `zg` again (`Str::slug('Разговор')` is `razgovor`)
+- The short-input path hands `strtr()` only the pairs the input can match, and the `$replace_single_chars_only` map is cached per language
+
+### Differences from voku/portable-ascii
+- Output matches stock voku/portable-ascii 2.1.1, except for two deliberate data fixes: Hindi nukta letters `ड़`/`ढ़` give `da`/`dha` (stock `ugDha`/`ugDhha`), and `uk` applies `зг` to `zgh` (stock `zh`)
+
 ## [1.0.0] - 2026-04-09
 
 ### Added
