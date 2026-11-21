@@ -6,6 +6,7 @@
 - **Breaking:** PHP 8.6 is now required (`"php": "^8.6"`); PHP 8.5 is no longer supported
 - Language pass over `src/`: reviewed for `clamp()` and first-class callable opportunities; no site qualified without changing behaviour, so the code is unchanged. The public API is unchanged
 - The package now replaces `voku/portable-ascii` 2.1.99 (was 2.0.99), matching the stock version whose output it follows
+- README states the latest-PHP-only support policy
 
 ### Added
 - GitHub Actions workflow running the Pest suite on PHP 8.6

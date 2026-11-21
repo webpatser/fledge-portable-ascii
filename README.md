@@ -25,6 +25,10 @@ Replaces both `voku/portable-ascii` and `webpatser/portable-ascii` via Composer'
 - ext-mbstring (required, not optional)
 - ext-intl (optional, used in strict transliteration mode)
 
+## PHP version policy
+
+This package supports only the latest stable PHP release. When a new PHP version is released, the next release of this package requires it and support for the previous PHP version ends. Currently: PHP 8.6.
+
 ## Usage
 
 Same API as `voku/portable-ascii`:
