@@ -9,6 +9,7 @@
 
 ### Added
 - GitHub Actions workflow running the Pest suite on PHP 8.6
+- Pest 5 (PHPUnit 13) replaces Pest 3 and 4 as the dev dependency, since Pest 4 cannot install on PHP 8.6
 
 ### Fixed
 - `to_ascii()` output no longer depends on how many distinct non-ASCII characters the input has: short inputs now apply every multi-character key of the merged map, as long inputs already did
