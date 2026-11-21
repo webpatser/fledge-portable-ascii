@@ -162,12 +162,12 @@ test('remove_invisible_characters works', function () {
         expect(ASCII::remove_invisible_characters($before, false, '', false))->toBe($after, "error by {$before}");
     }
 
-    // Note: On PHP 8.5, \xe1\x9a\x80 (Ogham Space Mark) behavior may differ from earlier versions
+    // Note: On PHP 8.6, \xe1\x9a\x80 (Ogham Space Mark) behavior may differ from earlier versions
     $result = ASCII::remove_invisible_characters("äöüäöüäöü-κόσμεκόσμεäöüäöüäöü\xe1\x9a\x80κόσμεκόσμεäöüäöüäöü-κόσμεκόσμε");
     // The Ogham Space Mark is either kept or replaced depending on PHP version
     expect(str_contains($result, 'κόσμεκόσμεäöüäöüäöü'))->toBeTrue();
 
-    // Note: The LTR mark (U+200E) handling may differ on PHP 8.5
+    // Note: The LTR mark (U+200E) handling may differ on PHP 8.6
     $result = ASCII::remove_invisible_characters('%*ł€! ‎| | ');
     expect(str_contains($result, '%*ł€!'))->toBeTrue();
 

@@ -1,8 +1,8 @@
 {
     "name": "webpatser/fledge-portable-ascii",
-    "description": "PHP 8.5 optimized portable-ascii for Fledge — max performance with ext-mbstring.",
+    "description": "PHP 8.6 optimized portable-ascii for Fledge: max performance with ext-mbstring.",
     "type": "library",
-    "keywords": ["ascii", "transliterate", "slug", "unicode", "php85", "fledge"],
+    "keywords": ["ascii", "transliterate", "slug", "unicode", "php86", "fledge"],
     "license": "MIT",
     "authors": [
         {
@@ -11,7 +11,7 @@
         }
     ],
     "require": {
-        "php": "^8.5",
+        "php": "^8.6",
         "ext-mbstring": "*"
     },
     "require-dev": {
