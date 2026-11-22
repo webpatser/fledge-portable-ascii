@@ -1,6 +1,6 @@
 # Changelog
 
-## [2.0.0] - 2026-11-21
+## [2.0.0] - 2026-11-22
 
 ### Changed
 - **Breaking:** PHP 8.6 is now required (`"php": "^8.6"`); PHP 8.5 is no longer supported
