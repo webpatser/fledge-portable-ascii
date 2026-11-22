@@ -815,7 +815,7 @@ final class ASCII
                 $matchCount = \count($uniqueChars);
 
                 if ($matchCount > 10) {
-                    // Dense non-ASCII: strtr() on full map — C-level scan wins
+                    // Dense non-ASCII: strtr() on full map, C-level scan wins
                     $str = \strtr($str, $REPLACE_HELPER_CACHE[$cacheKey]);
                 } else {
                     // Sparse non-ASCII: build a minimal map from matched chars only.
@@ -1045,7 +1045,7 @@ final class ASCII
             }
         }
 
-        // Manual byte decoding with mb_str_split (always available — ext-mbstring required)
+        // Manual byte decoding with mb_str_split (always available: ext-mbstring required)
         if (self::$ORD === null) {
             self::$ORD = self::getData('ascii_ord');
         }
