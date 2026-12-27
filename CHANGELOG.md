@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.0.1] - 2026-12-27
+
+### Security
+- `remove_invisible_characters()` ported from stock voku/portable-ascii 2.1.2: nested URL-encoded escapes (`%0%0..00` with `$url_encoded = true`) now take linear time instead of quadratic, and `$replacement = '%00'` no longer loops forever
+- `to_ascii()` and `charsArrayWithOneLanguage()` no longer cache data per unknown language name: all languages without a map share one entry, so memory in long-running workers stays bounded when the name comes from a request. The output is unchanged
+
+### Fixed
+- `remove_invisible_characters()` with `$keep_basic_control_characters = false` keeps invalid UTF-8 and cleans the valid parts around it (it returned an empty string)
+- `remove_invisible_characters()` with `$url_encoded = true` and `$keep_basic_control_characters = false` turns `%0C` (form feed) into a space instead of removing it
+- `remove_invisible_characters()` returns the input unchanged when PCRE fails (it returned an empty string); `preg_last_error()` reports the failure
+- `getAllLanguages()` no longer lists private constants (`language_only_keys`)
+
+### Differences from voku/portable-ascii
+- Output now matches stock voku/portable-ascii 2.1.2, with the same two data exceptions as in 2.0.0 (Hindi nukta letters and the `uk` digraph `зг`)
+
 ## [2.0.0] - 2026-11-22
 
 ### Changed

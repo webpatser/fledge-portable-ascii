@@ -173,6 +173,12 @@ final class ASCII
         self::UKRAINIAN_LANGUAGE_CODE => ['ЗГ', 'Зг', 'зг'],
     ];
 
+    /** UTF-8 continuation bytes (10xxxxxx), for strspn(). */
+    private const string UTF8_CONTINUATION_BYTES = "\x80\x81\x82\x83\x84\x85\x86\x87\x88\x89\x8A\x8B\x8C\x8D\x8E\x8F"
+        . "\x90\x91\x92\x93\x94\x95\x96\x97\x98\x99\x9A\x9B\x9C\x9D\x9E\x9F"
+        . "\xA0\xA1\xA2\xA3\xA4\xA5\xA6\xA7\xA8\xA9\xAA\xAB\xAC\xAD\xAE\xAF"
+        . "\xB0\xB1\xB2\xB3\xB4\xB5\xB6\xB7\xB8\xB9\xBA\xBB\xBC\xBD\xBE\xBF";
+
     /**
      * Number of replacement pairs the last sparse to_ascii() call handed to strtr().
      * Internal, read by the tests only.
@@ -219,7 +225,8 @@ final class ASCII
             return $LANGUAGES;
         }
 
-        foreach ((new \ReflectionClass(__CLASS__))->getConstants() as $constant => $lang) {
+        // the language codes are the public constants; the private ones are internal
+        foreach ((new \ReflectionClass(__CLASS__))->getConstants(\ReflectionClassConstant::IS_PUBLIC) as $constant => $lang) {
             if (\str_contains($constant, 'EXTRA')) {
                 $LANGUAGES[\strtolower($constant)] = $lang;
             } else {
@@ -340,57 +347,16 @@ final class ASCII
             return $CHARS_ARRAY[$cacheKey][$language];
         }
 
-        if ($replace_extra_symbols) {
-            self::prepareAsciiAndExtrasMaps();
+        $map = self::charsArray($replace_extra_symbols)[$language] ?? null;
 
-            if (isset(self::$ASCII_MAPS_AND_EXTRAS[$language])) {
-                $tmpArray = self::$ASCII_MAPS_AND_EXTRAS[$language];
-
-                if ($asOrigReplaceArray) {
-                    $CHARS_ARRAY[$cacheKey][$language] = [
-                        'orig'    => \array_keys($tmpArray),
-                        'replace' => \array_values($tmpArray),
-                    ];
-                } else {
-                    $CHARS_ARRAY[$cacheKey][$language] = $tmpArray;
-                }
-            } else {
-                if ($asOrigReplaceArray) {
-                    $CHARS_ARRAY[$cacheKey][$language] = [
-                        'orig'    => [],
-                        'replace' => [],
-                    ];
-                } else {
-                    $CHARS_ARRAY[$cacheKey][$language] = [];
-                }
-            }
-        } else {
-            self::prepareAsciiMaps();
-
-            if (isset(self::$ASCII_MAPS[$language])) {
-                $tmpArray = self::$ASCII_MAPS[$language];
-
-                if ($asOrigReplaceArray) {
-                    $CHARS_ARRAY[$cacheKey][$language] = [
-                        'orig'    => \array_keys($tmpArray),
-                        'replace' => \array_values($tmpArray),
-                    ];
-                } else {
-                    $CHARS_ARRAY[$cacheKey][$language] = $tmpArray;
-                }
-            } else {
-                if ($asOrigReplaceArray) {
-                    $CHARS_ARRAY[$cacheKey][$language] = [
-                        'orig'    => [],
-                        'replace' => [],
-                    ];
-                } else {
-                    $CHARS_ARRAY[$cacheKey][$language] = [];
-                }
-            }
+        if ($map === null) {
+            // not cached, so unknown language names cannot grow the cache
+            return $asOrigReplaceArray ? ['orig' => [], 'replace' => []] : [];
         }
 
-        return $CHARS_ARRAY[$cacheKey][$language] ?? ['orig' => [], 'replace' => []];
+        return $CHARS_ARRAY[$cacheKey][$language] = $asOrigReplaceArray
+            ? ['orig' => \array_keys($map), 'replace' => \array_values($map)]
+            : $map;
     }
 
     /**
@@ -641,14 +607,34 @@ final class ASCII
     /**
      * Remove invisible characters from a string.
      *
-     * This prevents malicious code injection through null bytes or other control characters.
+     * By default, this removes the ASCII control characters (00-08, 11, 12, 14-31 and 127, e.g. null bytes) and keeps
+     * tab, newline and carriage return. It does not remove C1 control characters or Unicode format characters such
+     * as the zero width space; use $keep_basic_control_characters = false for those.
      *
-     * copy&past from https://github.com/bcit-ci/CodeIgniter/blob/develop/system/core/Common.php
+     * URL-encoded control characters (e.g. "%00") stay unless $url_encoded is true, so a later URL decode can still
+     * restore them. This is one step of input cleaning, not a complete protection against code injection.
      *
-     * @param string $str
-     * @param bool   $url_encoded
-     * @param string $replacement
-     * @param bool   $keep_basic_control_characters
+     * What a removal forms is removed, too: "%0%000" becomes "%00", then "", and (with
+     * $keep_basic_control_characters = false) "\xE2%00\x80\x8B" joins to a zero width space. This needs linear time,
+     * also for deeply nested input. Invalid UTF-8 is not erased: its valid parts are cleaned, also the characters that
+     * a removal joins, and the invalid bytes stay. If PCRE fails (see preg_last_error()), the input is returned
+     * unchanged.
+     *
+     * Based on remove_invisible_characters() from CodeIgniter:
+     * https://github.com/bcit-ci/CodeIgniter/blob/develop/system/core/Common.php
+     *
+     * @param string $str                           <p>The input string.</p>
+     * @param bool   $url_encoded                   [optional] <p>Also remove URL-encoded control characters ("%00" to
+     *                                              "%08", "%0B", "%0C", "%0E" to "%1F"); "%09", "%0A" and "%0D"
+     *                                              stay. With $keep_basic_control_characters = false, "%0C" (form
+     *                                              feed, whitespace in HTML) becomes a space, not $replacement.</p>
+     * @param string $replacement                   [optional] <p>The string to insert instead of the removed
+     *                                              characters.</p>
+     * @param bool   $keep_basic_control_characters [optional] <p>true (default): remove only the ASCII control
+     *                                              characters listed above. false: normalize all whitespace first
+     *                                              (see normalize_whitespace()), then remove every remaining Unicode
+     *                                              control, format, private-use, surrogate or unassigned character
+     *                                              (category "C").</p>
      *
      * @psalm-pure
      *
@@ -660,30 +646,159 @@ final class ASCII
         string $replacement = '',
         bool $keep_basic_control_characters = true
     ): string {
-        // init
-        $non_displayables = [];
+        /** @var list<string>|null $URL_ENCODED_CONTROL_CHARACTERS */
+        static $URL_ENCODED_CONTROL_CHARACTERS = null;
+        if ($URL_ENCODED_CONTROL_CHARACTERS === null) {
+            // url encoded 00-08, 11, 12, 14-31 (any case)
+            $URL_ENCODED_CONTROL_CHARACTERS = [];
+            foreach (['0' => '012345678bcefBCEF', '1' => '0123456789abcdefABCDEF'] as $first => $seconds) {
+                foreach (\str_split($seconds) as $second) {
+                    $URL_ENCODED_CONTROL_CHARACTERS[] = '%' . $first . $second;
+                }
+            }
+        }
 
-        // every control character except:
-        // - newline (dec 10),
-        // - carriage return (dec 13),
-        // - horizontal tab (dec 09)
+        $replacements = [];
         if ($url_encoded) {
-            $non_displayables[] = '/%0[0-8bcefBCEF]/'; // url encoded 00-08, 11, 12, 14, 15
-            $non_displayables[] = '/%1[0-9a-fA-F]/'; // url encoded 16-31
+            $replacements = \array_fill_keys($URL_ENCODED_CONTROL_CHARACTERS, $replacement);
+            if (!$keep_basic_control_characters) {
+                // "%0C" (form feed) is whitespace in HTML
+                $replacements['%0C'] = ' ';
+                $replacements['%0c'] = ' ';
+            }
         }
 
+        $invalid_utf8 = false;
         if ($keep_basic_control_characters) {
-            $non_displayables[] = '/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/S'; // 00-08, 11, 12, 14-31, 127
+            // 00-08, 11, 12, 14-31, 127
+            $str_new = \preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/S', $replacement, $str);
         } else {
-            $str = self::normalize_whitespace($str, false, false, true);
-            $non_displayables[] = '/[^\P{C}\s]/u';
+            $str_new = self::normalize_whitespace($str, false, false, true);
+
+            if (\preg_match('//u', $str_new) === 1) {
+                $str_new = \preg_replace('/[^\P{C}\s]/u', $replacement, $str_new);
+            } else {
+                // Invalid UTF-8, or PCRE failed: the valid parts are cleaned on their own (in parts of at most 64
+                // characters, so that PCRE needs no deep recursion). Removing something between invalid bytes can
+                // join them to a new character (e.g. "\xE2\x00\x80\x8B" => "\u{200B}"): if a second pass still
+                // changes something, the stack below checks every character.
+                $invalid_utf8 = true;
+                $str_cleaned = $str_new;
+                foreach ([1, 2] as $_) {
+                    $str_before = $str_cleaned;
+                    $parts = \preg_split(
+                        '/((?:[\x00-\x7F]|[\xC2-\xDF][\x80-\xBF]|\xE0[\xA0-\xBF][\x80-\xBF]'
+                        . '|[\xE1-\xEC\xEE\xEF][\x80-\xBF]{2}|\xED[\x80-\x9F][\x80-\xBF]|\xF0[\x90-\xBF][\x80-\xBF]{2}'
+                        . '|[\xF1-\xF3][\x80-\xBF]{3}|\xF4[\x80-\x8F][\x80-\xBF]{2}){1,64}+)/',
+                        $str_cleaned,
+                        -1,
+                        \PREG_SPLIT_DELIM_CAPTURE
+                    );
+                    if ($parts === false) {
+                        return $str;
+                    }
+
+                    // the valid parts are the captured delimiters, at the odd indexes
+                    for ($i = 1, $count = \count($parts); $i < $count; $i += 2) {
+                        $part = \preg_replace(
+                            '/[^\P{C}\s]/u',
+                            $replacement,
+                            self::normalize_whitespace($parts[$i], false, false, true)
+                        );
+                        if ($part === null) {
+                            return $str;
+                        }
+
+                        $parts[$i] = $part;
+                    }
+
+                    $str_cleaned = \strtr(\implode('', $parts), $replacements);
+                    if ($str_cleaned === $str_before) {
+                        return $str_cleaned;
+                    }
+                }
+            }
         }
 
-        do {
-            $str = (string) \preg_replace($non_displayables, $replacement, $str, -1, $count);
-        } while ($count !== 0);
+        if ($str_new === null) {
+            // PCRE failed (e.g. "pcre.backtrack_limit"): the input is returned unchanged,
+            // "preg_last_error()" tells the caller about it
+            return $str;
+        }
 
-        return $str;
+        // One pass for the escapes of the input. Unless removing them formed a new escape (e.g. "%0%000"), this is
+        // the result: in valid UTF-8, removing something cannot join bytes to a new character.
+        $str_escapes_removed = \strtr($str_new, $replacements);
+        if (!$invalid_utf8 && \strtr($str_escapes_removed, $replacements) === $str_escapes_removed) {
+            return $str_escapes_removed;
+        }
+
+        // A stack removes everything that a removal forms in the same pass, e.g. "%0%000" => "" or
+        // "\xE2%00\x80\xAE" => "" (U+202E), so nested input needs linear time. An inserted replacement is not checked
+        // by itself, so e.g. "%00" as replacement cannot loop.
+        $length = \strlen($str_new);
+        // the stack is overwritten from the start, and it grows by itself if a replacement is longer than what it
+        // replaces
+        $stack = $str_new;
+        $size = 0;
+        for ($i = 0; $i < $length; ++$i) {
+            $stack[$size++] = $str_new[$i];
+
+            // (all escapes have 3 bytes: none ends at the first two bytes)
+            $char = $size >= 3 ? \substr($stack, $size - 3, 3) : '';
+            if (isset($replacements[$char])) {
+                $insert = $replacements[$char];
+            } else {
+                $ord = \ord($str_new[$i]);
+                if (!$invalid_utf8 || ($ord >= 0x20 && $ord < 0x7F)) {
+                    continue;
+                }
+
+                // the character that ends here: its lead byte and at most 3 continuation bytes (10xxxxxx)
+                $char = \substr($stack, \max(0, $size - 4), \min(4, $size));
+                $char = \substr($char, -1 - \strspn(\strrev($char), self::UTF8_CONTINUATION_BYTES));
+                // not a complete, valid character
+                if (\htmlspecialchars($char, \ENT_NOQUOTES, 'UTF-8') === '') {
+                    continue;
+                }
+
+                $insert = \preg_replace(
+                    '/[^\P{C}\s]/u',
+                    $replacement,
+                    self::normalize_whitespace($char, false, false, true)
+                );
+                if ($insert === null) {
+                    return $str;
+                }
+            }
+
+            $size -= \strlen($char);
+            // an escape that starts before an inserted part and ends in it is removed too (e.g. "%0%00" with "0" as
+            // replacement => "0"), an escape wholly inside one part is not; if a removal cuts a replacement, its rest
+            // is inserted as a part of its own after the new replacement
+            $inserts = [$insert];
+            $inserts_count = 1;
+            while ($inserts_count > 0) {
+                $insert = $inserts[--$inserts_count];
+                $insert_start = $size;
+                for ($j = 0, $insert_length = \strlen($insert); $j < $insert_length; ++$j) {
+                    $stack[$size++] = $insert[$j];
+
+                    if ($size - 3 < $insert_start && $size >= 3) {
+                        $char = \substr($stack, $size - 3, 3);
+                        if (isset($replacements[$char])) {
+                            $size -= 3;
+                            $inserts[$inserts_count++] = \substr($insert, $j + 1);
+                            $inserts[$inserts_count++] = $replacements[$char];
+
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+        return \substr($stack, 0, $size);
     }
 
     /**
@@ -758,12 +873,16 @@ final class ASCII
 
         static $REPLACE_HELPER_CACHE = [];
         static $MULTI_CHAR_CACHE = [];
-        $cacheKey = $language . '-' . $replace_extra_symbols;
+
+        // Languages without a map all get the merged map, so they share the entry of
+        // the empty language: the caches below stay bounded for any language name.
+        $mapLanguage = isset(self::charsArray($replace_extra_symbols)[$language]) ? $language : '';
+        $cacheKey = $mapLanguage . '-' . $replace_extra_symbols;
 
         if (!isset($REPLACE_HELPER_CACHE[$cacheKey])) {
             $langAll = self::charsArrayWithSingleLanguageValues($replace_extra_symbols, false);
 
-            $langSpecific = self::charsArrayWithOneLanguage($language, $replace_extra_symbols, false);
+            $langSpecific = self::charsArrayWithOneLanguage($mapLanguage, $replace_extra_symbols, false);
 
             if ($langSpecific === []) {
                 $REPLACE_HELPER_CACHE[$cacheKey] = $langAll;

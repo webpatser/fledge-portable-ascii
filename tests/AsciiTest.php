@@ -185,6 +185,32 @@ test('getAllLanguages returns expected languages', function () {
     expect($languages['german'])->toBe('de');
 });
 
+test('getAllLanguages leaves out the internal constants', function () {
+    expect(ASCII::getAllLanguages())->each->toBeString()->toMatch('/^[a-z0-9_ ]+$/');
+});
+
+test('unknown language names share one cache entry', function (bool $extraSymbols, bool $transliterate, bool $singleCharsOnly) {
+    $input = 'Düsseldorf Αυ зг 中文 5£ 20°C';
+    $convert = static fn (string $language): string => ASCII::to_ascii($input, $language, true, $extraSymbols, $transliterate, $singleCharsOnly);
+
+    // fill the shared caches first, then only per-name entries could still grow
+    $expected = $convert('unknown');
+    ASCII::charsArrayWithOneLanguage('unknown', $extraSymbols);
+
+    $different = 0;
+    $before = \memory_get_usage();
+    for ($i = 0; $i < 200; ++$i) {
+        $language = 'unknown' . $i;
+        $different += (int) ($convert($language) !== $expected);
+        $different += (int) (ASCII::charsArrayWithOneLanguage($language, $extraSymbols) !== ['orig' => [], 'replace' => []]);
+    }
+    $growth = \memory_get_usage() - $before;
+
+    expect($different)->toBe(0);
+    // one map per name took about 50 KB each, so 10 MB for 200 names
+    expect($growth)->toBeLessThan(16 * 1024);
+})->with([false, true])->with([false, true])->with([false, true]);
+
 test('invalid char to ascii', function () {
     expect(ASCII::to_transliterate("tes\xe9ting"))->toBe('testing');
     expect(ASCII::to_ascii("tes\xe9ting"))->toBe('testing');
