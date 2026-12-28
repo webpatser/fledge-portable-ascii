@@ -41,6 +41,35 @@ test('to_ascii passes through ascii', function () {
     expect(ASCII::to_ascii('testing'))->toBe('testing');
 });
 
+test('to_ascii replaces ASCII extra symbols only when asked', function () {
+    expect(ASCII::to_ascii('5 % off', 'en'))->toBe('5 % off');
+    expect(ASCII::to_ascii('5 % off', 'en', true, true))->toContain('percent');
+});
+
+test('to_slugify splits upper case words only when the case is kept', function () {
+    expect(ASCII::to_slugify('helloWorld'))->toBe('helloworld');
+    expect(ASCII::to_slugify('helloWorld', '-', 'en', [], false, false))->toBe('hello-World');
+});
+
+test('a string method warns when its result is ignored', function () {
+    $warnings = [];
+    \set_error_handler(static function (int $level, string $message) use (&$warnings): bool {
+        $warnings[] = $message;
+
+        return true;
+    });
+
+    try {
+        ASCII::to_ascii('testing');
+        (void) ASCII::to_ascii('testing');
+    } finally {
+        \restore_error_handler();
+    }
+
+    expect($warnings)->toHaveCount(1);
+    expect($warnings[0])->toContain('to_ascii');
+});
+
 test('to_ascii with empty language', function () {
     $tests = [
         ' '                                        => ' ',
@@ -191,7 +220,7 @@ test('getAllLanguages leaves out the internal constants', function () {
 
 test('unknown language names share one cache entry', function (bool $extraSymbols, bool $transliterate, bool $singleCharsOnly) {
     $input = 'Düsseldorf Αυ зг 中文 5£ 20°C';
-    $convert = static fn (string $language): string => ASCII::to_ascii($input, $language, true, $extraSymbols, $transliterate, $singleCharsOnly);
+    $convert = ASCII::to_ascii($input, ?, true, $extraSymbols, $transliterate, $singleCharsOnly);
 
     // fill the shared caches first, then only per-name entries could still grow
     $expected = $convert('unknown');

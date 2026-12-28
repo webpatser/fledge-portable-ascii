@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.1.2] - 2026-12-28
+
+The version now follows upstream voku/portable-ascii: this release matches upstream 2.1.2. Fledge-only changes on top of an upstream version get a fourth digit (2.1.2.1).
+
+### Changed
+- The string methods (`clean()`, `is_ascii()`, `normalize_msword()`, `normalize_whitespace()`, `remove_invisible_characters()`, `to_ascii()`, `to_ascii_remap()`, `to_filename()`, `to_slugify()`, `to_transliterate()`) are marked `#[\NoDiscard]`: a call that ignores the result now gives a PHP warning. Use the result, or write `(void)` before the call if ignoring it is intended
+- PHP 8.x language pass over `src/`: typed constants, constant expressions instead of private statics, static variable initialisers, `match`, `new` without parentheses, and the pipe operator with partial function application. Method names, signatures, defaults and output are unchanged
+
+### Performance
+- `remove_invisible_characters()` returns early for text with nothing to remove, uses a constant table of the URL-encoded characters, and does less work per byte for nested escapes
+- `to_ascii()` returns printable ASCII directly, without loading the language maps (not with `$replace_extra_symbols`); `to_slugify()` benefits from this too
+- `to_transliterate()` decodes characters with `mb_ord()` instead of a lookup table, which also speeds up `to_filename()`
+
 ## [2.0.1] - 2026-12-27
 
 ### Security

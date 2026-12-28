@@ -29,127 +29,127 @@ final class ASCII
     // INFO: https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes
     //
 
-    const UZBEK_LANGUAGE_CODE = 'uz';
+    public const string UZBEK_LANGUAGE_CODE = 'uz';
 
-    const TURKMEN_LANGUAGE_CODE = 'tk';
+    public const string TURKMEN_LANGUAGE_CODE = 'tk';
 
-    const THAI_LANGUAGE_CODE = 'th';
+    public const string THAI_LANGUAGE_CODE = 'th';
 
-    const PASHTO_LANGUAGE_CODE = 'ps';
+    public const string PASHTO_LANGUAGE_CODE = 'ps';
 
-    const ORIYA_LANGUAGE_CODE = 'or';
+    public const string ORIYA_LANGUAGE_CODE = 'or';
 
-    const MONGOLIAN_LANGUAGE_CODE = 'mn';
+    public const string MONGOLIAN_LANGUAGE_CODE = 'mn';
 
-    const KOREAN_LANGUAGE_CODE = 'ko';
+    public const string KOREAN_LANGUAGE_CODE = 'ko';
 
-    const KIRGHIZ_LANGUAGE_CODE = 'ky';
+    public const string KIRGHIZ_LANGUAGE_CODE = 'ky';
 
-    const ARMENIAN_LANGUAGE_CODE = 'hy';
+    public const string ARMENIAN_LANGUAGE_CODE = 'hy';
 
-    const BENGALI_LANGUAGE_CODE = 'bn';
+    public const string BENGALI_LANGUAGE_CODE = 'bn';
 
-    const BELARUSIAN_LANGUAGE_CODE = 'be';
+    public const string BELARUSIAN_LANGUAGE_CODE = 'be';
 
-    const AMHARIC_LANGUAGE_CODE = 'am';
+    public const string AMHARIC_LANGUAGE_CODE = 'am';
 
-    const JAPANESE_LANGUAGE_CODE = 'ja';
+    public const string JAPANESE_LANGUAGE_CODE = 'ja';
 
-    const CHINESE_LANGUAGE_CODE = 'zh';
+    public const string CHINESE_LANGUAGE_CODE = 'zh';
 
-    const DUTCH_LANGUAGE_CODE = 'nl';
+    public const string DUTCH_LANGUAGE_CODE = 'nl';
 
-    const ITALIAN_LANGUAGE_CODE = 'it';
+    public const string ITALIAN_LANGUAGE_CODE = 'it';
 
-    const MACEDONIAN_LANGUAGE_CODE = 'mk';
+    public const string MACEDONIAN_LANGUAGE_CODE = 'mk';
 
-    const PORTUGUESE_LANGUAGE_CODE = 'pt';
+    public const string PORTUGUESE_LANGUAGE_CODE = 'pt';
 
-    const GREEKLISH_LANGUAGE_CODE = 'el__greeklish';
+    public const string GREEKLISH_LANGUAGE_CODE = 'el__greeklish';
 
-    const GREEK_LANGUAGE_CODE = 'el';
+    public const string GREEK_LANGUAGE_CODE = 'el';
 
-    const HINDI_LANGUAGE_CODE = 'hi';
+    public const string HINDI_LANGUAGE_CODE = 'hi';
 
-    const SWEDISH_LANGUAGE_CODE = 'sv';
+    public const string SWEDISH_LANGUAGE_CODE = 'sv';
 
-    const TURKISH_LANGUAGE_CODE = 'tr';
+    public const string TURKISH_LANGUAGE_CODE = 'tr';
 
-    const BULGARIAN_LANGUAGE_CODE = 'bg';
+    public const string BULGARIAN_LANGUAGE_CODE = 'bg';
 
-    const HUNGARIAN_LANGUAGE_CODE = 'hu';
+    public const string HUNGARIAN_LANGUAGE_CODE = 'hu';
 
-    const MYANMAR_LANGUAGE_CODE = 'my';
+    public const string MYANMAR_LANGUAGE_CODE = 'my';
 
-    const CROATIAN_LANGUAGE_CODE = 'hr';
+    public const string CROATIAN_LANGUAGE_CODE = 'hr';
 
-    const FINNISH_LANGUAGE_CODE = 'fi';
+    public const string FINNISH_LANGUAGE_CODE = 'fi';
 
-    const GEORGIAN_LANGUAGE_CODE = 'ka';
+    public const string GEORGIAN_LANGUAGE_CODE = 'ka';
 
-    const RUSSIAN_LANGUAGE_CODE = 'ru';
+    public const string RUSSIAN_LANGUAGE_CODE = 'ru';
 
-    const RUSSIAN_PASSPORT_2013_LANGUAGE_CODE = 'ru__passport_2013';
+    public const string RUSSIAN_PASSPORT_2013_LANGUAGE_CODE = 'ru__passport_2013';
 
-    const RUSSIAN_GOST_2000_B_LANGUAGE_CODE = 'ru__gost_2000_b';
+    public const string RUSSIAN_GOST_2000_B_LANGUAGE_CODE = 'ru__gost_2000_b';
 
-    const UKRAINIAN_LANGUAGE_CODE = 'uk';
+    public const string UKRAINIAN_LANGUAGE_CODE = 'uk';
 
-    const KAZAKH_LANGUAGE_CODE = 'kk';
+    public const string KAZAKH_LANGUAGE_CODE = 'kk';
 
-    const CZECH_LANGUAGE_CODE = 'cs';
+    public const string CZECH_LANGUAGE_CODE = 'cs';
 
-    const DANISH_LANGUAGE_CODE = 'da';
+    public const string DANISH_LANGUAGE_CODE = 'da';
 
-    const POLISH_LANGUAGE_CODE = 'pl';
+    public const string POLISH_LANGUAGE_CODE = 'pl';
 
-    const ROMANIAN_LANGUAGE_CODE = 'ro';
+    public const string ROMANIAN_LANGUAGE_CODE = 'ro';
 
-    const ESPERANTO_LANGUAGE_CODE = 'eo';
+    public const string ESPERANTO_LANGUAGE_CODE = 'eo';
 
-    const ESTONIAN_LANGUAGE_CODE = 'et';
+    public const string ESTONIAN_LANGUAGE_CODE = 'et';
 
-    const LATVIAN_LANGUAGE_CODE = 'lv';
+    public const string LATVIAN_LANGUAGE_CODE = 'lv';
 
-    const LITHUANIAN_LANGUAGE_CODE = 'lt';
+    public const string LITHUANIAN_LANGUAGE_CODE = 'lt';
 
-    const NORWEGIAN_LANGUAGE_CODE = 'no';
+    public const string NORWEGIAN_LANGUAGE_CODE = 'no';
 
-    const VIETNAMESE_LANGUAGE_CODE = 'vi';
+    public const string VIETNAMESE_LANGUAGE_CODE = 'vi';
 
-    const ARABIC_LANGUAGE_CODE = 'ar';
+    public const string ARABIC_LANGUAGE_CODE = 'ar';
 
-    const PERSIAN_LANGUAGE_CODE = 'fa';
+    public const string PERSIAN_LANGUAGE_CODE = 'fa';
 
-    const SERBIAN_LANGUAGE_CODE = 'sr';
+    public const string SERBIAN_LANGUAGE_CODE = 'sr';
 
-    const SERBIAN_CYRILLIC_LANGUAGE_CODE = 'sr__cyr';
+    public const string SERBIAN_CYRILLIC_LANGUAGE_CODE = 'sr__cyr';
 
-    const SERBIAN_LATIN_LANGUAGE_CODE = 'sr__lat';
+    public const string SERBIAN_LATIN_LANGUAGE_CODE = 'sr__lat';
 
-    const AZERBAIJANI_LANGUAGE_CODE = 'az';
+    public const string AZERBAIJANI_LANGUAGE_CODE = 'az';
 
-    const SLOVAK_LANGUAGE_CODE = 'sk';
+    public const string SLOVAK_LANGUAGE_CODE = 'sk';
 
-    const FRENCH_LANGUAGE_CODE = 'fr';
+    public const string FRENCH_LANGUAGE_CODE = 'fr';
 
-    const FRENCH_AUSTRIAN_LANGUAGE_CODE = 'fr_at';
+    public const string FRENCH_AUSTRIAN_LANGUAGE_CODE = 'fr_at';
 
-    const FRENCH_SWITZERLAND_LANGUAGE_CODE = 'fr_ch';
+    public const string FRENCH_SWITZERLAND_LANGUAGE_CODE = 'fr_ch';
 
-    const GERMAN_LANGUAGE_CODE = 'de';
+    public const string GERMAN_LANGUAGE_CODE = 'de';
 
-    const GERMAN_AUSTRIAN_LANGUAGE_CODE = 'de_at';
+    public const string GERMAN_AUSTRIAN_LANGUAGE_CODE = 'de_at';
 
-    const GERMAN_SWITZERLAND_LANGUAGE_CODE = 'de_ch';
+    public const string GERMAN_SWITZERLAND_LANGUAGE_CODE = 'de_ch';
 
-    const ENGLISH_LANGUAGE_CODE = 'en';
+    public const string ENGLISH_LANGUAGE_CODE = 'en';
 
-    const EXTRA_LATIN_CHARS_LANGUAGE_CODE = 'latin';
+    public const string EXTRA_LATIN_CHARS_LANGUAGE_CODE = 'latin';
 
-    const EXTRA_WHITESPACE_CHARS_LANGUAGE_CODE = ' ';
+    public const string EXTRA_WHITESPACE_CHARS_LANGUAGE_CODE = ' ';
 
-    const EXTRA_MSWORD_CHARS_LANGUAGE_CODE = 'msword';
+    public const string EXTRA_MSWORD_CHARS_LANGUAGE_CODE = 'msword';
 
     /** @var array<string, array<string, string>>|null */
     private static ?array $ASCII_MAPS = null;
@@ -160,16 +160,13 @@ final class ASCII
     /** @var array<string, array<string, string>>|null */
     private static ?array $ASCII_EXTRAS = null;
 
-    /** @var array<string, int>|null */
-    private static ?array $ORD = null;
-
     /**
      * Keys of a language map that are left out of the merged all-languages map,
      * so they apply only when that language is requested.
      *
      * @var array<string, list<string>>
      */
-    private const LANGUAGE_ONLY_KEYS = [
+    private const array LANGUAGE_ONLY_KEYS = [
         self::UKRAINIAN_LANGUAGE_CODE => ['ЗГ', 'Зг', 'зг'],
     ];
 
@@ -185,10 +182,34 @@ final class ASCII
      */
     private static int $sparseMapSize = 0;
 
-    private static string $REGEX_ASCII ="[^\x09\x10\x13\x0A\x0D\x20-\x7E]";
+    private const string REGEX_ASCII = "[^\x09\x10\x13\x0A\x0D\x20-\x7E]";
+
+    /** REGEX_ASCII as a complete pattern, for bytes. */
+    private const string PATTERN_NON_ASCII_BYTE = '/' . self::REGEX_ASCII . '/';
+
+    /** REGEX_ASCII as a complete pattern, for UTF-8 characters. */
+    private const string PATTERN_NON_ASCII_CHAR = '/' . self::REGEX_ASCII . '/u';
+
+    /** Every control, format, private-use, surrogate or unassigned character that is no whitespace. */
+    private const string PATTERN_INVISIBLE_CHAR = '/[^\P{C}\s]/u';
+
+    /**
+     * Every character that remove_invisible_characters() may change without the basic control characters: the
+     * categories "C" and "Z" and U+FFA0 (a letter for Unicode, whitespace in our map), except tab, newline, carriage
+     * return and space. No match in valid UTF-8 means there is nothing to do.
+     */
+    private const string PATTERN_MAYBE_INVISIBLE_CHAR = '/(?![\t\n\r ])[\p{C}\p{Z}\x{FFA0}]/u';
+
+    /** URL-encoded 00-08, 11, 12, 14-31 (any case); all have 3 bytes and start with "%0" or "%1". */
+    private const array URL_ENCODED_CONTROL_CHARACTERS = [
+        '%00', '%01', '%02', '%03', '%04', '%05', '%06', '%07', '%08',
+        '%0b', '%0c', '%0e', '%0f', '%0B', '%0C', '%0E', '%0F',
+        '%10', '%11', '%12', '%13', '%14', '%15', '%16', '%17', '%18', '%19',
+        '%1a', '%1b', '%1c', '%1d', '%1e', '%1f', '%1A', '%1B', '%1C', '%1D', '%1E', '%1F',
+    ];
 
     /** @var array<int, string> */
-    private static array $BIDI_UNI_CODE_CONTROLS_TABLE = [
+    private const array BIDI_UNI_CODE_CONTROLS_TABLE = [
         // LEFT-TO-RIGHT EMBEDDING (use -> dir = "ltr")
         8234 => "\xE2\x80\xAA",
         // RIGHT-TO-LEFT EMBEDDING (use -> dir = "rtl")
@@ -226,11 +247,11 @@ final class ASCII
         }
 
         // the language codes are the public constants; the private ones are internal
-        foreach ((new \ReflectionClass(__CLASS__))->getConstants(\ReflectionClassConstant::IS_PUBLIC) as $constant => $lang) {
+        foreach (new \ReflectionClass(self::class)->getConstants(\ReflectionClassConstant::IS_PUBLIC) as $constant => $lang) {
             if (\str_contains($constant, 'EXTRA')) {
                 $LANGUAGES[\strtolower($constant)] = $lang;
             } else {
-                $LANGUAGES[\strtolower(\str_replace('_LANGUAGE_CODE', '', $constant))] = $lang;
+                $LANGUAGES[$constant |> \str_replace('_LANGUAGE_CODE', '', ?) |> \strtolower(...)] = $lang;
             }
         }
 
@@ -437,6 +458,7 @@ final class ASCII
      * @return string
      *                <p>A clean UTF-8 string.</p>
      */
+    #[\NoDiscard]
     public static function clean(
         string $str,
         bool $normalize_whitespace = true,
@@ -481,6 +503,7 @@ final class ASCII
      *              <strong>false</strong> otherwise
      *              </p>
      */
+    #[\NoDiscard]
     public static function is_ascii(string $str): bool
     {
         if ($str === '') {
@@ -506,24 +529,14 @@ final class ASCII
      * @return string
      *                <p>A string with normalized characters for commonly used chars in Word documents.</p>
      */
+    #[\NoDiscard]
     public static function normalize_msword(string $str): string
     {
         if ($str === '') {
             return '';
         }
 
-        static $MSWORD_CACHE = ['orig' => [], 'replace' => []];
-
-        if (empty($MSWORD_CACHE['orig'])) {
-            self::prepareAsciiMaps();
-
-            $map = self::$ASCII_MAPS[self::EXTRA_MSWORD_CHARS_LANGUAGE_CODE] ?? [];
-
-            $MSWORD_CACHE = [
-                'orig'    => \array_keys($map),
-                'replace' => \array_values($map),
-            ];
-        }
+        static $MSWORD_CACHE = self::charsArrayWithOneLanguage(self::EXTRA_MSWORD_CHARS_LANGUAGE_CODE);
 
         return \str_replace($MSWORD_CACHE['orig'], $MSWORD_CACHE['replace'], $str);
     }
@@ -546,6 +559,7 @@ final class ASCII
      * @return string
      *                <p>A string with normalized whitespace.</p>
      */
+    #[\NoDiscard]
     public static function normalize_whitespace(
         string $str,
         bool $keepNonBreakingSpace = false,
@@ -592,13 +606,7 @@ final class ASCII
         }
 
         if (!$keepBidiUnicodeControls) {
-            static $BIDI_UNICODE_CONTROLS_CACHE = null;
-
-            if ($BIDI_UNICODE_CONTROLS_CACHE === null) {
-                $BIDI_UNICODE_CONTROLS_CACHE = self::$BIDI_UNI_CODE_CONTROLS_TABLE;
-            }
-
-            $str = \str_replace($BIDI_UNICODE_CONTROLS_CACHE, '', $str);
+            $str = \str_replace(self::BIDI_UNI_CODE_CONTROLS_TABLE, '', $str);
         }
 
         return \str_replace($WHITESPACE_CACHE[$cacheKey], ' ', $str);
@@ -640,49 +648,32 @@ final class ASCII
      *
      * @return string
      */
+    #[\NoDiscard]
     public static function remove_invisible_characters(
         string $str,
         bool $url_encoded = false,
         string $replacement = '',
         bool $keep_basic_control_characters = true
     ): string {
-        /** @var list<string>|null $URL_ENCODED_CONTROL_CHARACTERS */
-        static $URL_ENCODED_CONTROL_CHARACTERS = null;
-        if ($URL_ENCODED_CONTROL_CHARACTERS === null) {
-            // url encoded 00-08, 11, 12, 14-31 (any case)
-            $URL_ENCODED_CONTROL_CHARACTERS = [];
-            foreach (['0' => '012345678bcefBCEF', '1' => '0123456789abcdefABCDEF'] as $first => $seconds) {
-                foreach (\str_split($seconds) as $second) {
-                    $URL_ENCODED_CONTROL_CHARACTERS[] = '%' . $first . $second;
-                }
-            }
-        }
-
-        $replacements = [];
-        if ($url_encoded) {
-            $replacements = \array_fill_keys($URL_ENCODED_CONTROL_CHARACTERS, $replacement);
-            if (!$keep_basic_control_characters) {
-                // "%0C" (form feed) is whitespace in HTML
-                $replacements['%0C'] = ' ';
-                $replacements['%0c'] = ' ';
-            }
-        }
-
         $invalid_utf8 = false;
         if ($keep_basic_control_characters) {
             // 00-08, 11, 12, 14-31, 127
             $str_new = \preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/S', $replacement, $str);
+        } elseif (\preg_match(self::PATTERN_MAYBE_INVISIBLE_CHAR, $str) === 0) {
+            // valid UTF-8 without anything to remove or normalize (false for invalid UTF-8 or if PCRE failed)
+            $str_new = $str;
         } else {
             $str_new = self::normalize_whitespace($str, false, false, true);
 
             if (\preg_match('//u', $str_new) === 1) {
-                $str_new = \preg_replace('/[^\P{C}\s]/u', $replacement, $str_new);
+                $str_new = \preg_replace(self::PATTERN_INVISIBLE_CHAR, $replacement, $str_new);
             } else {
                 // Invalid UTF-8, or PCRE failed: the valid parts are cleaned on their own (in parts of at most 64
                 // characters, so that PCRE needs no deep recursion). Removing something between invalid bytes can
                 // join them to a new character (e.g. "\xE2\x00\x80\x8B" => "\u{200B}"): if a second pass still
                 // changes something, the stack below checks every character.
                 $invalid_utf8 = true;
+                $replacements = $url_encoded ? self::url_encoded_replacements($replacement, false) : [];
                 $str_cleaned = $str_new;
                 foreach ([1, 2] as $_) {
                     $str_before = $str_cleaned;
@@ -701,7 +692,7 @@ final class ASCII
                     // the valid parts are the captured delimiters, at the odd indexes
                     for ($i = 1, $count = \count($parts); $i < $count; $i += 2) {
                         $part = \preg_replace(
-                            '/[^\P{C}\s]/u',
+                            self::PATTERN_INVISIBLE_CHAR,
                             $replacement,
                             self::normalize_whitespace($parts[$i], false, false, true)
                         );
@@ -726,11 +717,19 @@ final class ASCII
             return $str;
         }
 
-        // One pass for the escapes of the input. Unless removing them formed a new escape (e.g. "%0%000"), this is
-        // the result: in valid UTF-8, removing something cannot join bytes to a new character.
-        $str_escapes_removed = \strtr($str_new, $replacements);
-        if (!$invalid_utf8 && \strtr($str_escapes_removed, $replacements) === $str_escapes_removed) {
-            return $str_escapes_removed;
+        if (!$invalid_utf8) {
+            // no escape in it, so removing one cannot form another either
+            if (!$url_encoded || (!\str_contains($str_new, '%0') && !\str_contains($str_new, '%1'))) {
+                return $str_new;
+            }
+
+            // One pass for the escapes of the input. Unless removing them formed a new escape (e.g. "%0%000"), this
+            // is the result: in valid UTF-8, removing something cannot join bytes to a new character.
+            $replacements = self::url_encoded_replacements($replacement, $keep_basic_control_characters);
+            $str_escapes_removed = \strtr($str_new, $replacements);
+            if (\strtr($str_escapes_removed, $replacements) === $str_escapes_removed) {
+                return $str_escapes_removed;
+            }
         }
 
         // A stack removes everything that a removal forms in the same pass, e.g. "%0%000" => "" or
@@ -744,13 +743,17 @@ final class ASCII
         for ($i = 0; $i < $length; ++$i) {
             $stack[$size++] = $str_new[$i];
 
-            // (all escapes have 3 bytes: none ends at the first two bytes)
-            $char = $size >= 3 ? \substr($stack, $size - 3, 3) : '';
+            // (all escapes have 3 bytes and start with "%": none ends at the first two bytes)
+            $char = $size >= 3 && $stack[$size - 3] === '%' ? \substr($stack, $size - 3, 3) : '';
             if (isset($replacements[$char])) {
                 $insert = $replacements[$char];
             } else {
+                if (!$invalid_utf8) {
+                    continue;
+                }
+
                 $ord = \ord($str_new[$i]);
-                if (!$invalid_utf8 || ($ord >= 0x20 && $ord < 0x7F)) {
+                if ($ord >= 0x20 && $ord < 0x7F) {
                     continue;
                 }
 
@@ -763,7 +766,7 @@ final class ASCII
                 }
 
                 $insert = \preg_replace(
-                    '/[^\P{C}\s]/u',
+                    self::PATTERN_INVISIBLE_CHAR,
                     $replacement,
                     self::normalize_whitespace($char, false, false, true)
                 );
@@ -773,6 +776,10 @@ final class ASCII
             }
 
             $size -= \strlen($char);
+            if ($insert === '') {
+                continue;
+            }
+
             // an escape that starts before an inserted part and ends in it is removed too (e.g. "%0%00" with "0" as
             // replacement => "0"), an escape wholly inside one part is not; if a removal cuts a replacement, its rest
             // is inserted as a part of its own after the new replacement
@@ -813,6 +820,7 @@ final class ASCII
      *
      * @return array{0: string, 1: string}
      */
+    #[\NoDiscard]
     public static function to_ascii_remap(string $str1, string $str2): array
     {
         $charMap = [];
@@ -854,6 +862,7 @@ final class ASCII
      *
      * @phpstan-param ASCII::*_LANGUAGE_CODE $language
      */
+    #[\NoDiscard]
     public static function to_ascii(
         string $str,
         string $language = self::ENGLISH_LANGUAGE_CODE,
@@ -864,6 +873,12 @@ final class ASCII
     ): string {
         if ($str === '') {
             return '';
+        }
+
+        // Printable ASCII is its own result for every language, unless extra symbols (e.g. "%") are replaced.
+        // This also saves loading the language maps.
+        if (!$replace_extra_symbols && \preg_match('/[^\x20-\x7E]/', $str) === 0) {
+            return $str;
         }
 
         /** @phpstan-var ASCII::*_LANGUAGE_CODE $language - hack for phpstan */
@@ -900,7 +915,7 @@ final class ASCII
                 if (\mb_strlen($key) < 2) {
                     continue;
                 }
-                $first = \preg_match('/' . self::$REGEX_ASCII . '/u', $key, $firstMatch) === 1 ? $firstMatch[0] : '';
+                $first = \preg_match(self::PATTERN_NON_ASCII_CHAR, $key, $firstMatch) === 1 ? $firstMatch[0] : '';
                 $multiChar[$first][$key] = $value;
             }
             $MULTI_CHAR_CACHE[$cacheKey] = $multiChar;
@@ -920,7 +935,10 @@ final class ASCII
             $EXTRA_SYMBOLS_CACHE = \implode('', $EXTRA_SYMBOLS_CACHE);
         }
 
-        if (\preg_match_all('/' . self::$REGEX_ASCII . ($replace_extra_symbols ? '|[' . $EXTRA_SYMBOLS_CACHE . ']' : '') . '/u', $str, $matches)) {
+        $pattern = $replace_extra_symbols
+            ? '/' . self::REGEX_ASCII . '|[' . $EXTRA_SYMBOLS_CACHE . ']/u'
+            : self::PATTERN_NON_ASCII_CHAR;
+        if (\preg_match_all($pattern, $str, $matches)) {
             if ($replace_single_chars_only) {
                 static $SINGLE_CHAR_CACHE = [];
                 $SINGLE_CHAR_CACHE[$cacheKey] ??= \array_filter(
@@ -973,8 +991,8 @@ final class ASCII
         }
 
         if ($remove_unsupported_chars) {
-            $str = (string) \str_replace(["\n\r", "\n", "\r", "\t"], ' ', $str);
-            $str = (string) \preg_replace('/' . self::$REGEX_ASCII . '/', '', $str);
+            $str = \str_replace(["\n\r", "\n", "\r", "\t"], ' ', $str);
+            $str = (string) \preg_replace(self::PATTERN_NON_ASCII_BYTE, '', $str);
         }
 
         return $str;
@@ -997,6 +1015,7 @@ final class ASCII
      * @return string
      *                <p>A string that contains only safe characters for a filename.</p>
      */
+    #[\NoDiscard]
     public static function to_filename(
         string $str,
         bool $use_transliterate = true,
@@ -1050,6 +1069,7 @@ final class ASCII
      *
      * @phpstan-param ASCII::*_LANGUAGE_CODE $language
      */
+    #[\NoDiscard]
     public static function to_slugify(
         string $str,
         string $separator = '-',
@@ -1088,16 +1108,18 @@ final class ASCII
         }
 
         $str = \trim($str, "' \t\n\r\0\x0B");
-        $str = (string) \preg_replace('/\\B([A-Z])/', '-\1', $str);
+        if (!$use_str_to_lower) {
+            $str = (string) \preg_replace('/\\B([A-Z])/', '-\1', $str);
+        }
         $str = (string) \preg_replace('/[\\-_\\s]+/', $separator, $str);
 
         $l = \strlen($separator);
         if ($l && \str_starts_with($str, $separator)) {
-            $str = (string) \substr($str, $l);
+            $str = \substr($str, $l);
         }
 
-        if (\substr($str, -$l) === $separator) {
-            $str = (string) \substr($str, 0, \strlen($str) - $l);
+        if ($l && \str_ends_with($str, $separator)) {
+            $str = \substr($str, 0, -$l);
         }
 
         return $str;
@@ -1122,14 +1144,13 @@ final class ASCII
      * @return string
      *                <p>A String that contains only ASCII characters.</p>
      */
+    #[\NoDiscard]
     public static function to_transliterate(
         string $str,
         ?string $unknown = '?',
         bool $strict = false
     ): string {
         static $UTF8_TO_TRANSLIT = null;
-
-        static $TRANSLITERATOR = null;
 
         if ($str === '') {
             return '';
@@ -1147,9 +1168,7 @@ final class ASCII
 
         // ext-intl: only in strict mode (produces different output than bank files)
         if ($strict && \extension_loaded('intl')) {
-            if ($TRANSLITERATOR === null) {
-                $TRANSLITERATOR = \transliterator_create('NFKC; [:Nonspacing Mark:] Remove; NFKC; Any-Latin; Latin-ASCII;');
-            }
+            static $TRANSLITERATOR = \transliterator_create('NFKC; [:Nonspacing Mark:] Remove; NFKC; Any-Latin; Latin-ASCII;');
 
             if ($TRANSLITERATOR !== null) {
                 $result = \transliterator_transliterate($TRANSLITERATOR, $str);
@@ -1164,128 +1183,46 @@ final class ASCII
             }
         }
 
-        // Manual byte decoding with mb_str_split (always available: ext-mbstring required)
-        if (self::$ORD === null) {
-            self::$ORD = self::getData('ascii_ord');
-        }
-
-        $chars = \mb_str_split($str, 1, 'UTF-8');
-        $ord = null;
         $str_tmp = '';
-        foreach ($chars as &$c) {
-            $ordC0 = self::$ORD[$c[0]];
-
-            if ($ordC0 >= 0 && $ordC0 <= 127) {
+        foreach (\mb_str_split($str, 1, 'UTF-8') as $c) {
+            // one byte is ASCII; the string is valid UTF-8 here, so mb_ord() cannot fail
+            if (!isset($c[1])) {
                 $str_tmp .= $c;
 
                 continue;
             }
 
-            $ordC1 = self::$ORD[$c[1]];
-
-            // ASCII - next please
-            if ($ordC0 >= 192 && $ordC0 <= 223) {
-                $ord = ($ordC0 - 192) * 64 + ($ordC1 - 128);
-            }
-
-            if ($ordC0 >= 224) {
-                $ordC2 = self::$ORD[$c[2]];
-
-                if ($ordC0 <= 239) {
-                    $ord = ($ordC0 - 224) * 4096 + ($ordC1 - 128) * 64 + ($ordC2 - 128);
-                }
-
-                if ($ordC0 >= 240) {
-                    $ordC3 = self::$ORD[$c[3]];
-
-                    if ($ordC0 <= 247) {
-                        $ord = ($ordC0 - 240) * 262144 + ($ordC1 - 128) * 4096 + ($ordC2 - 128) * 64 + ($ordC3 - 128);
-                    }
-
-                    // We only process valid UTF-8 chars (<= 4 byte), so we don't need this code here ...
-                    /*
-                    if ($ordC0 >= 248) {
-                        $ordC4 = self::$ORD[$c[4]];
-
-                        if ($ordC0 <= 251) {
-                            $ord = ($ordC0 - 248) * 16777216 + ($ordC1 - 128) * 262144 + ($ordC2 - 128) * 4096 + ($ordC3 - 128) * 64 + ($ordC4 - 128);
-                        }
-
-                        if ($ordC0 >= 252) {
-                            $ordC5 = self::$ORD[$c[5]];
-
-                            if ($ordC0 <= 253) {
-                                $ord = ($ordC0 - 252) * 1073741824 + ($ordC1 - 128) * 16777216 + ($ordC2 - 128) * 262144 + ($ordC3 - 128) * 4096 + ($ordC4 - 128) * 64 + ($ordC5 - 128);
-                            }
-                        }
-                    }
-                     */
-                }
-            }
-
-            if (
-                $ordC0 === 254
-                ||
-                $ordC0 === 255
-                ||
-                $ord === null
-            ) {
-                $str_tmp .= $unknown ?? $c;
-
-                continue;
-            }
-
+            $ord = \mb_ord($c, 'UTF-8');
             $bank = $ord >> 8;
-            if (!isset($UTF8_TO_TRANSLIT[$bank])) {
-                $UTF8_TO_TRANSLIT[$bank] = self::getDataIfExists(\sprintf('x%03x', $bank));
-            }
+            $UTF8_TO_TRANSLIT[$bank] ??= self::getDataIfExists(\sprintf('x%03x', $bank));
 
-            $new_char = $ord & 255;
-
-            if (isset($UTF8_TO_TRANSLIT[$bank][$new_char])) {
-                // keep for debugging
-                /*
-                echo "file: " . sprintf('x%02x', $bank) . "\n";
-                echo "char: " . $c . "\n";
-                echo "ord: " . $ord . "\n";
-                echo "new_char: " . $new_char . "\n";
-                echo "new_char: " . mb_chr($new_char) . "\n";
-                echo "ascii: " . $UTF8_TO_TRANSLIT[$bank][$new_char] . "\n";
-                echo "bank:" . $bank . "\n\n";
-                 */
-
-                $new_char = $UTF8_TO_TRANSLIT[$bank][$new_char];
-
-                /* @noinspection PhpStatementHasEmptyBodyInspection */
-                if ($unknown === null && $new_char === '') {
-                    // nothing
-                } elseif (
-                    $new_char === '[?]'
-                    ||
-                    $new_char === '[?] '
-                ) {
-                    $c = $unknown ?? $c;
-                } else {
-                    $c = $new_char;
-                }
-            } else {
-                // keep for debugging missing chars
-                /*
-                echo "file: " . sprintf('x%02x', $bank) . "\n";
-                echo "char: " . $c . "\n";
-                echo "ord: " . $ord . "\n";
-                echo "new_char: " . $new_char . "\n";
-                echo "new_char: " . mb_chr($new_char) . "\n";
-                echo "bank:" . $bank . "\n\n";
-                 */
-
-                $c = $unknown ?? $c;
-            }
-
-            $str_tmp .= $c;
+            $new_char = $UTF8_TO_TRANSLIT[$bank][$ord & 255] ?? null;
+            $str_tmp .= match ($new_char) {
+                null, '[?]', '[?] ' => $unknown ?? $c,
+                // NULL keeps the chars without a replacement
+                '' => $unknown === null ? $c : '',
+                default => $new_char,
+            };
         }
 
         return $str_tmp;
+    }
+
+    /**
+     * The replacement of every URL-encoded control character.
+     *
+     * @return array<string, string>
+     */
+    private static function url_encoded_replacements(string $replacement, bool $keep_basic_control_characters): array
+    {
+        $replacements = \array_fill_keys(self::URL_ENCODED_CONTROL_CHARACTERS, $replacement);
+        if (!$keep_basic_control_characters) {
+            // "%0C" (form feed) is whitespace in HTML
+            $replacements['%0C'] = ' ';
+            $replacements['%0c'] = ' ';
+        }
+
+        return $replacements;
     }
 
     /**
@@ -1388,10 +1325,7 @@ final class ASCII
         return [];
     }
 
-    /**
-     * @return void
-     */
-    private static function prepareAsciiAndExtrasMaps()
+    private static function prepareAsciiAndExtrasMaps(): void
     {
         if (self::$ASCII_MAPS_AND_EXTRAS === null) {
             self::prepareAsciiMaps();
@@ -1404,23 +1338,13 @@ final class ASCII
         }
     }
 
-    /**
-     * @return void
-     */
-    private static function prepareAsciiMaps()
+    private static function prepareAsciiMaps(): void
     {
-        if (self::$ASCII_MAPS === null) {
-            self::$ASCII_MAPS = self::getData('ascii_by_languages');
-        }
+        self::$ASCII_MAPS ??= self::getData('ascii_by_languages');
     }
 
-    /**
-     * @return void
-     */
-    private static function prepareAsciiExtras()
+    private static function prepareAsciiExtras(): void
     {
-        if (self::$ASCII_EXTRAS === null) {
-            self::$ASCII_EXTRAS = self::getData('ascii_extras_by_languages');
-        }
+        self::$ASCII_EXTRAS ??= self::getData('ascii_extras_by_languages');
     }
 }

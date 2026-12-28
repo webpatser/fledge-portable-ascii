@@ -29,6 +29,10 @@ Replaces both `voku/portable-ascii` and `webpatser/portable-ascii` via Composer'
 
 This package supports only the latest stable PHP release. When a new PHP version is released, the next release of this package requires it and support for the previous PHP version ends. Currently: PHP 8.6.
 
+## Versioning
+
+Versions follow upstream `voku/portable-ascii`: 2.1.2 matches upstream 2.1.2, and Fledge-only changes on top of it get a fourth digit (2.1.2.1).
+
 ## Usage
 
 Same API as `voku/portable-ascii`:
@@ -37,7 +41,7 @@ Same API as `voku/portable-ascii`:
 use voku\helper\ASCII;
 
 ASCII::to_ascii('Düsseldorf', 'de');    // 'Duesseldorf'
-ASCII::to_slugify('Hello Wörld!');      // 'hello-woerld'
+ASCII::to_slugify('Hello Wörld!');      // 'hello-world'
 ASCII::to_transliterate('こんにちは');   // 'konnichiha'
 ASCII::is_ascii('hello');               // true
 ```

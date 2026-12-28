@@ -17,7 +17,7 @@ function expectLinearTime(string $large, string $small, bool $keepBasicControlCh
         $fastest = \INF;
         for ($run = 0; $run < 3; ++$run) {
             $start = \microtime(true);
-            ASCII::remove_invisible_characters($str, true, '', $keepBasicControlCharacters);
+            (void) ASCII::remove_invisible_characters($str, true, '', $keepBasicControlCharacters);
             $fastest = \min($fastest, \microtime(true) - $start);
         }
 
@@ -157,6 +157,30 @@ test('remove_invisible_characters keeps valid UTF-8 next to escapes', function (
     'at the end' => ['ä%1f', true, 'ä'],
     'nested' => ['ä%0%000ä%25', false, 'ää%25'],
     'nested around a soft hyphen' => ["ä%0%0\u{00AD}00ä", false, 'ää'],
+]);
+
+test('remove_invisible_characters keeps clean text for all flags', function (string $input) {
+    foreach ([[false, true], [true, true], [false, false], [true, false]] as [$urlEncoded, $keepBasicControlCharacters]) {
+        expect(ASCII::remove_invisible_characters($input, $urlEncoded, '?', $keepBasicControlCharacters))->toBe($input);
+    }
+})->with([
+    'ASCII' => ["Hello\tworld\r\n~ !"],
+    'UTF-8' => ["Größe κόσμε 中文 e\u{0301} 😀 €"],
+    'harmless escapes' => ['a%20b%09%0A%0D%2F%C3%A9%0%1'],
+]);
+
+test('remove_invisible_characters does not take whitespace or a lone control character for clean text', function (string $character, string $expected) {
+    expect(ASCII::remove_invisible_characters("a{$character}b", false, '?', false))->toBe($expected);
+})->with([
+    'halfwidth hangul filler, a letter for Unicode' => ["\u{FFA0}", 'a b'],
+    'ideographic space' => ["\u{3000}", 'a b'],
+    'line separator' => ["\u{2028}", "a\nb"],
+    'vertical tab' => ["\x0B", "a\tb"],
+    'form feed' => ["\x0C", "a\nb"],
+    'bidi control' => ["\u{202E}", 'ab'],
+    'soft hyphen' => ["\u{00AD}", 'a?b'],
+    'next line, whitespace for PCRE' => ["\u{0085}", "a\u{0085}b"],
+    'delete' => ["\x7F", 'a?b'],
 ]);
 
 test('remove_invisible_characters returns the input unchanged if PCRE fails', function () {
