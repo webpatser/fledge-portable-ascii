@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Removed
+- The unused data files `ascii_ord.php` and `ascii_language_max_key.php`
+
 ## [2.1.2] - 2026-12-28
 
 The version now follows upstream voku/portable-ascii: this release matches upstream 2.1.2. Fledge-only changes on top of an upstream version get a fourth digit (2.1.2.1).
