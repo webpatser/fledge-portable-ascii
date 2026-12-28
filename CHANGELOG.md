@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [2.1.2.1] - 2026-12-28
 
 ### Removed
 - The unused data files `ascii_ord.php` and `ascii_language_max_key.php`
